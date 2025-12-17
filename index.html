@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Phsycology</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      background: white;
+      color: black;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+    }
+    .container {
+      width: 90%;
+      max-width: 900px;
+      text-align: center;
+    }
+    h1 {
+      font-size: 48px;
+      margin-bottom: 40px;
+    }
+    .boxes {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 20px;
+    }
+    .box {
+      border: 2px solid black;
+      padding: 25px;
+      cursor: pointer;
+      font-size: 20px;
+    }
+    .box:hover {
+      background: #f2f2f2;
+    }
+    .hidden {
+      display: none;
+    }
+    .section {
+      margin-top: 30px;
+      text-align: left;
+      border: 2px solid black;
+      padding: 20px;
+    }
+    .option {
+      margin: 10px 0;
+      cursor: pointer;
+      text-decoration: underline;
+    }
+    button {
+      margin-top: 20px;
+      padding: 10px 20px;
+      background: white;
+      color: black;
+      border: 2px solid black;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #f2f2f2;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>phsycology</h1>
+
+    <div id="main" class="boxes">
+      <div class="box" onclick="showHouse()">House Problems</div>
+      <div class="box" onclick="showBullying()">Bullying</div>
+      <div class="box" onclick="showAddiction()">Addiction</div>
+    </div>
+
+    <!-- HOUSE PROBLEMS -->
+    <div id="house" class="section hidden">
+      <h2>House Problems</h2>
+      <div class="option" onclick="showText('fights')">Fights</div>
+      <div class="option" onclick="showText('divorce')">Divorce</div>
+      <button onclick="goBack()">Back</button>
+    </div>
+
+    <!-- BULLYING -->
+    <div id="bullying" class="section hidden">
+      <h2>Bullying</h2>
+      <div class="option" onclick="showText('school')">School</div>
+      <div class="option" onclick="showText('work')">Work</div>
+      <button onclick="goBack()">Back</button>
+    </div>
+
+    <!-- ADDICTION -->
+    <div id="addiction" class="section hidden">
+      <h2>Addiction</h2>
+      <div class="option" onclick="showText('smoking')">Smoking</div>
+      <div class="option" onclick="showText('alcohol')">Alcohol</div>
+      <div class="option" onclick="showText('drugs')">Drugs</div>
+      <button onclick="goBack()">Back</button>
+    </div>
+
+    <!-- TEXT AREA -->
+    <div id="text" class="section hidden"></div>
+  </div>
+
+  <script>
+    function hideAll() {
+      document.getElementById('main').classList.add('hidden');
+      document.getElementById('house').classList.add('hidden');
+      document.getElementById('bullying').classList.add('hidden');
+      document.getElementById('addiction').classList.add('hidden');
+      document.getElementById('text').classList.add('hidden');
+    }
+
+    function goBack() {
+      hideAll();
+      document.getElementById('main').classList.remove('hidden');
+    }
+
+    function showHouse() {
+      hideAll();
+      document.getElementById('house').classList.remove('hidden');
+    }
+
+    function showBullying() {
+      hideAll();
+      document.getElementById('bullying').classList.remove('hidden');
+    }
+
+    function showAddiction() {
+      hideAll();
+      document.getElementById('addiction').classList.remove('hidden');
+    }
+
+    function showText(type) {
+      hideAll();
+      const box = document.getElementById('text');
+      box.classList.remove('hidden');
+
+      let content = '';
+
+      if (type === 'fights') {
+        content = '<h3>Family Fights</h3><p>Try to stay calm and avoid shouting. If possible, talk to a trusted adult, counselor, or school psychologist. Writing your feelings can also help.</p>';
+      }
+      if (type === 'divorce') {
+        content = '<h3>Divorce</h3><p>Remember that divorce is not your fault. Talking to a counselor or a trusted family member can help you feel supported.</p>';
+      }
+      if (type === 'school') {
+        content = '<h3>School Bullying</h3><p>Tell a teacher, school counselor, or administrator. Stay close to supportive friends and do not blame yourself.</p>';
+      }
+      if (type === 'work') {
+        content = '<h3>Work Bullying</h3><p>Document what happens and talk to HR or a trusted supervisor. Seeking professional support can help.</p>';
+      }
+      if (type === 'smoking') {
+        content = '<h3>Smoking</h3><p>Consider talking to a doctor or counselor. Replacing the habit with healthy activities can help reduce urges.</p>';
+      }
+      if (type === 'alcohol') {
+        content = '<h3>Alcohol</h3><p>Reach out to a trusted adult or professional. Support groups and counseling can make a big difference.</p>';
+      }
+      if (type === 'drugs') {
+        content = '<h3>Drugs</h3><p>Getting help early is important. Speak to a healthcare professional, counselor, or a trusted adult immediately.</p>';
+      }
+
+      box.innerHTML = content + '<br><button onclick="goBack()">Back</button>';
+    }
+  </script>
+</body>
+</html>
